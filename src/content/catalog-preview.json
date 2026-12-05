@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "gameplay-tool-template",
+    "title": "Gameplay Tool Template",
+    "summary": "An example of how a runtime tool can be presented with a cover, a short summary, and Unity compatibility.",
+    "art": "              +-------------+             \n              |    INPUT    |             \n              +------+------+             \n                     |                    \n        +------------+------------+       \n        |                         |       \n  +-----+------+           +------+-----+ \n  |  CHECK     |---[ ? ]-->|   ACTION   | \n  +------------+           +------------+ ",
+    "tags": [
+      "Template",
+      "Gameplay tools",
+      "Unity 6"
+    ],
+    "cover": null,
+    "links": []
+  },
+  {
+    "slug": "editor-extension-template",
+    "title": "Editor Extension Template",
+    "summary": "An example of a tool card for a Unity Editor extension.",
+    "art": "       +-----------------------------+    \n       |   Scene                 [x] |    \n       +--------+--------------------+    \n       | [ ]    |   .   .   .   .    |    \n       | [x]    |   .   +---+   .    |    \n       | [ ]    |   .   | * |   .    |    \n       |        |   .   +---+   .    |    \n       +--------+--------------------+    ",
+    "tags": [
+      "Template",
+      "Editor tools",
+      "Unity 6"
+    ],
+    "cover": null,
+    "links": []
+  }
+]

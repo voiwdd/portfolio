@@ -1,0 +1,13 @@
+{
+  "title": "Asset title",
+  "summary": "Describe what the tool helps Unity developers do.",
+  "tags": ["Unity 6", "Gameplay tools"],
+  "publishedAt": "2026-12-04",
+  "cover": { "src": "", "alt": "" },
+  "description": [
+    "Describe what is included, how it works, or when you would use it."
+  ],
+  "links": [
+    { "label": "Unity Asset Store", "url": "" }
+  ]
+}

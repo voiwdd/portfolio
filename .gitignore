@@ -70,6 +70,11 @@ web_modules/
 .env.*
 !.env.example
 
+# Local tooling and unpublished portfolio drafts
+/.openai/
+/src/content/assets/_*.json
+!/src/content/assets/_template.json
+
 # parcel-bundler cache (https://parceljs.org/)
 .cache
 .parcel-cache
