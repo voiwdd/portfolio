@@ -2,24 +2,9 @@
 
 <p align="center">A Unity Asset Store publisher portfolio for indie gameplay tools.</p>
 
-<table align="center">
-  <tr>
-    <td align="center"><img src="https://skillicons.dev/icons?i=html" width="64" height="64" alt=""><br><strong>HTML5</strong></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=css" width="64" height="64" alt=""><br><strong>CSS</strong></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=ts" width="64" height="64" alt=""><br><strong>TypeScript</strong></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=threejs" width="64" height="64" alt=""><br><strong>Three.js</strong></td>
-    <td align="center"><img src="https://animejs.com/assets/images/favicon.png" width="64" height="64" alt=""><br><strong>Anime.js</strong></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center"><img src="https://fontsource.org/apple-touch-icon.png" width="64" height="64" alt=""><br><strong>Fontsource</strong></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=vite" width="64" height="64" alt=""><br><strong>Vite</strong></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=nodejs" width="64" height="64" alt=""><br><strong>Node.js</strong></td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=npm" width="64" height="64" alt=""><br><strong>npm</strong></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="./docs/stack.svg" width="400" alt="Technology stack with HTML5, CSS, TypeScript, Three.js, Anime.js, Fontsource, Vite, Node.js, and npm">
+</p>
 
 ## Run locally
 
