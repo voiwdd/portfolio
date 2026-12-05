@@ -1,6 +1,5 @@
 import announcementData from './content/announcement.json';
-import previewAnnouncementData from './content/announcement-preview.json';
-import previewData from './content/catalog-preview.json';
+import { mountReleaseDrag } from './release-drag';
 
 interface AssetLink {
   label: string;
@@ -38,10 +37,12 @@ interface Announcement {
 }
 
 const announcement: Announcement = announcementData;
-const previewAnnouncement: Announcement = previewAnnouncementData;
-const previewAssets: (Asset & { slug: string; art?: string })[] = previewData;
 
-const files = import.meta.glob<Asset>(['./content/assets/*.json', '!./content/assets/_*.json'], {
+const files = import.meta.glob<Asset>([
+  './content/assets/*.json',
+  '!./content/assets/_*.json',
+  '!./content/assets/*-template.json',
+], {
   eager: true,
   import: 'default',
 });
@@ -154,6 +155,8 @@ function showReleaseNotice(copy: Announcement, asset?: Asset, preview = false) {
   const notice = document.querySelector<HTMLElement>('#release-notice')!;
   const close = document.querySelector<HTMLButtonElement>('#release-close')!;
   const link = document.querySelector<HTMLAnchorElement>('#release-link')!;
+  const linkLabel = document.querySelector<HTMLElement>('#release-link-label')!;
+  const externalIcon = document.querySelector('#release-link-external')!;
   const summary = document.querySelector<HTMLElement>('#release-summary')!;
   document.querySelector('#release-label')!.textContent = copy.label ?? 'New release';
   document.querySelector('#release-title')!.textContent = title;
@@ -163,20 +166,39 @@ function showReleaseNotice(copy: Announcement, asset?: Asset, preview = false) {
   if (image) document.querySelector('#release-title')!.before(image);
   close.textContent = copy.closeText || '×';
   close.setAttribute('aria-label', copy.closeLabel || 'Close release notice');
-  link.textContent = copy.linkLabel ?? 'View asset';
+  linkLabel.textContent = copy.linkLabel ?? 'View asset';
   const href = copy.linkUrl == null ? (asset ? `#asset-${copy.asset}` : null) : webUrl(copy.linkUrl);
-  link.hidden = !href || !link.textContent;
+  link.hidden = !href || !linkLabel.textContent;
   if (href) link.href = href;
-  close.addEventListener('click', () => {
-    notice.hidden = true;
+  externalIcon.toggleAttribute('hidden', link.hidden || link.origin === location.origin);
+  close.addEventListener('click', async () => {
+    if (notice.inert || notice.hidden) return;
     document.querySelector<HTMLElement>('.header-tools nav a')?.focus({ preventScroll: true });
-    if (preview) return;
-    try {
-      sessionStorage.setItem(key, 'true');
-    } catch {
-      // The notice is already hidden.
+    notice.inert = true;
+
+    if (!preview) {
+      try {
+        sessionStorage.setItem(key, 'true');
+      } catch {
+        // The notice can still close when session storage is unavailable.
+      }
+    }
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const { opacity, clipPath, transform } = getComputedStyle(notice);
+      const closing = notice.animate([
+        { opacity, clipPath: clipPath === 'none' ? 'inset(-8px)' : clipPath, transform },
+        { offset: 0.7, opacity },
+        { opacity: 0, clipPath: 'inset(-8px -8px 100% -8px)', transform: 'translateY(-8px) scale(0.95)' },
+      ], { duration: 550, easing: 'ease-in-out', fill: 'forwards' });
+      await closing.finished.catch(() => {});
+      notice.hidden = true;
+      closing.cancel();
+    } else {
+      notice.hidden = true;
     }
   });
+  mountReleaseDrag(notice);
   notice.hidden = false;
 }
 
@@ -186,25 +208,43 @@ export function mountCatalog() {
   );
   const catalog = document.querySelector('#catalog-items')!;
   const count = document.querySelector<HTMLElement>('#catalog-count')!;
+  let projectCount = entries.length;
 
   if (entries.length) {
     catalog.replaceChildren(...entries.map(([path, asset]) => {
       const slug = path.slice('./content/assets/'.length, -'.json'.length);
       return renderAsset(slug, asset);
     }));
-    count.textContent = `${entries.length} ${entries.length === 1 ? 'release' : 'releases'}`;
 
-  } else if (import.meta.env.DEV) {
-    catalog.replaceChildren(...previewAssets.map((asset) => renderAsset(asset.slug, asset, asset.art)));
-    count.textContent = `${previewAssets.length} templates`;
   }
 
   const featured = announcement.asset ? files[`./content/assets/${announcement.asset}.json`] : undefined;
   showReleaseNotice(announcement, featured);
-  if (import.meta.env.DEV && !entries.length && announcement.enabled !== true) {
-    const example = previewAssets.find((asset) => asset.slug === previewAnnouncement.asset);
-    showReleaseNotice(previewAnnouncement, example, true);
+  if (import.meta.env.DEV && !entries.length) {
+    const templates = import.meta.glob<Asset & { slug?: string; art?: string }>([
+      './content/assets/*-template.json',
+      '!./content/assets/_*.json',
+    ], { eager: true, import: 'default' });
+    const examples = Object.entries(templates).map(([path, asset]) => ({
+      asset,
+      slug: asset.slug ?? path.slice('./content/assets/'.length, -'.json'.length),
+    }));
+    if (examples.length) {
+      catalog.replaceChildren(...examples.map(({ slug, asset }) => renderAsset(slug, asset, asset.art)));
+      projectCount = examples.length;
+    }
+
+    const [notice] = Object.values(import.meta.glob<Announcement>('./content/announcement-template.json', {
+      eager: true,
+      import: 'default',
+    }));
+    if (notice && announcement.enabled !== true) {
+      const example = examples.find(({ slug }) => slug === notice.asset);
+      showReleaseNotice(notice, example?.asset, true);
+    }
   }
+
+  count.textContent = `${projectCount} ${projectCount === 1 ? 'project' : 'projects'}`;
 
   // The browser may resolve a shared fragment before the entries have mounted.
   if (location.hash.startsWith('#asset-')) {

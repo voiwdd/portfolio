@@ -10,7 +10,7 @@ export function mountAppearance() {
 
   function setTheme(theme: Theme) {
     root.dataset.theme = theme;
-    themeColor.content = theme === 'light' ? '#f5f5f5' : '#101010';
+    themeColor.content = theme === 'light' ? '#f2f4f5' : '#101010';
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.themeOption === theme));
     }
@@ -19,7 +19,6 @@ export function mountAppearance() {
   for (const button of buttons) {
     button.addEventListener('click', () => {
       const theme = button.dataset.themeOption === 'light' ? 'light' : 'dark';
-      root.dataset.themeSwitching = '';
       setTheme(theme);
       try {
         localStorage.setItem('voiwdd-theme', theme);
@@ -30,6 +29,35 @@ export function mountAppearance() {
   }
   setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
   switcher.hidden = false;
+}
+
+export function mountRepositoryStars() {
+  const link = document.querySelector<HTMLAnchorElement>('.star-link')!;
+  const count = link.querySelector<HTMLElement>('.star-count')!;
+  const accessibleName = link.getAttribute('aria-label');
+  const repository = new URL(link.href);
+  const endpoint = new URL(`/repos${repository.pathname}`, 'https://api.github.com');
+  const format = new Intl.NumberFormat(document.documentElement.lang);
+
+  async function refresh() {
+    try {
+      const response = await fetch(endpoint, { credentials: 'omit' });
+      if (!response.ok) return;
+      const { stargazers_count: stars } = await response.json();
+      if (typeof stars !== 'number' || !Number.isSafeInteger(stars) || stars < 0) return;
+
+      count.textContent = format.format(stars);
+      count.hidden = false;
+      link.setAttribute('aria-label', `${accessibleName} (${count.textContent} ${stars === 1 ? 'star' : 'stars'})`);
+    } catch {
+      // The GitHub link works when the star count is unavailable.
+    }
+  }
+
+  void refresh();
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) void refresh();
+  });
 }
 
 export function mountCatalogEffects() {
@@ -160,7 +188,7 @@ export function playPageEntrance() {
     }
   }, { threshold: 0.12 });
 
-  for (const element of document.querySelectorAll('.release-notice:not([hidden]), .catalog-empty, .asset-entry')) {
+  for (const element of document.querySelectorAll('.catalog-empty, .asset-entry')) {
     observer.observe(element);
   }
 }

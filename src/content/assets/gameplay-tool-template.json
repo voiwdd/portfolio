@@ -1,0 +1,13 @@
+{
+  "slug": "gameplay-tool-template",
+  "title": "Gameplay Tool Template",
+  "summary": "An example of how a runtime tool can be presented with a cover, a short summary, and Unity compatibility.",
+  "art": "              +-------------+             \n              |    INPUT    |             \n              +------+------+             \n                     |                    \n        +------------+------------+       \n        |                         |       \n  +-----+------+           +------+-----+ \n  |  CHECK     |---[ ? ]-->|   ACTION   | \n  +------------+           +------------+ ",
+  "tags": [
+    "Template",
+    "Gameplay tools",
+    "Unity 6"
+  ],
+  "cover": null,
+  "links": []
+}

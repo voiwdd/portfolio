@@ -1,0 +1,13 @@
+{
+  "slug": "editor-extension-template",
+  "title": "Editor Extension Template",
+  "summary": "An example of a tool card for a Unity Editor extension.",
+  "art": "       +-----------------------------+    \n       |   Scene                 [x] |    \n       +--------+--------------------+    \n       | [ ]    |   .   .   .   .    |    \n       | [x]    |   .   +---+   .    |    \n       | [ ]    |   .   | * |   .    |    \n       |        |   .   +---+   .    |    \n       +--------+--------------------+    ",
+  "tags": [
+    "Template",
+    "Editor tools",
+    "Unity 6"
+  ],
+  "cover": null,
+  "links": []
+}

@@ -24,6 +24,7 @@
             <a href="#assets">Catalog</a>
             <a class="star-link" href="https://github.com/voiwdd/portfolio" aria-label="Star the portfolio repository on GitHub">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m8 1.8 1.9 3.9 4.3.6-3.1 3 0.7 4.3L8 11.5l-3.8 2.1 0.7-4.3-3.1-3 4.3-.6z"/></svg>Star
+              <span class="star-count" aria-hidden="true" hidden></span>
             </a>
           </nav>
           <div class="themes" role="group" aria-label="Color theme" hidden>
@@ -50,7 +51,10 @@
           <div class="release-content">
             <h2 id="release-title"></h2>
             <p id="release-summary"></p>
-            <a id="release-link" href="#assets">View asset</a>
+            <a id="release-link" href="#assets">
+              <span id="release-link-label">View asset</span>
+              <svg id="release-link-external" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M5 11 12 4M5 4h7v7"/></svg>
+            </a>
           </div>
         </aside>
       </div>
@@ -106,7 +110,7 @@
       <section id="assets" class="catalog" aria-labelledby="catalog-title">
         <div class="catalog-band">
           <div class="frame catalog-heading">
-            <h2 id="catalog-title">Asset catalog</h2>
+            <h2 id="catalog-title">My assets</h2>
             <div class="catalog-rail" aria-hidden="true">
               <pre class="catalog-tunnel">  ____
  /____\
@@ -119,7 +123,7 @@
 ========</pre>
               <div class="catalog-runway"><pre id="catalog-train"></pre></div>
             </div>
-            <span id="catalog-count" class="catalog-count">0 releases</span>
+            <span id="catalog-count" class="catalog-count">0 projects</span>
           </div>
         </div>
         <div id="catalog-items" class="frame catalog-items">
