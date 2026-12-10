@@ -1,12 +1,12 @@
 {
-  "enabled": null,
+  "enabled": true,
   "asset": null,
-  "label": null,
-  "title": null,
-  "summary": null,
+  "label": "★ me on GitHub!",
+  "title": "Star this portfolio on github so the counter goes up!",
+  "summary": "Please •ᴗ•",
   "image": null,
-  "linkLabel": null,
-  "linkUrl": null,
-  "closeText": null,
-  "closeLabel": null
+  "linkLabel": "Star Repo",
+  "linkUrl": "https://github.com/voiwdd/portfolio",
+  "closeText": "×",
+  "closeLabel": "Close release notice"
 }
