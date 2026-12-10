@@ -1,0 +1,18 @@
+{
+  "title": "Interaction Prompt",
+  "summary": "A Unity tool for adding customizable world-space interaction prompts to doors, pickups, terminals, and other objects.",
+  "tags": ["Unity 6.6", "Gameplay tools", "Input System"],
+  "publishedAt": "2026-12-09",
+  "cover": {
+    "src": "./media/interaction-prompt.png",
+    "alt": "Interaction Prompt banner showing a hold-to-unlock prompt above a treasure chest in a tropical cove."
+  },
+  "description": [
+    "Add a Detector to the camera and a Prompt to an object. When the player aims at it, the tool shows the available actions with keyboard or gamepad glyphs and a progress bar for hold actions.",
+    "Use themes or editable uGUI prefabs to style the prompts. Check each player's action with a C# validator, then use callbacks to run gameplay and display the result. The included Keyed Door scene shows how this works with a player-specific key."
+  ],
+  "links": [
+    { "label": "Documentation", "url": "https://interactionprompt.pages.dev/" },
+    { "label": "Keyed Door example", "url": "https://interactionprompt.pages.dev/use-cases/keyed-door.html" }
+  ]
+}
